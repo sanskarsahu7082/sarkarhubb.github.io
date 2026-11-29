@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>sarkarhub — Sanskar Sahu | AI/ML &amp; CS Portfolio</title>
+  <meta name="description" content="sarkarhub — Portfolio of Sanskar Sahu, Computer Science & AI/ML student." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- ==================== NAVIGATION ==================== -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#hero" class="brand" id="navBrand" aria-label="sarkarhub Home">
+        <span class="brand-dot"></span>
+        <span>sarkar<span class="accent">hub</span></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#about" class="nav-link" data-section="about">About</a>
+        <a href="#skills" class="nav-link" data-section="skills">Skills</a>
+        <a href="#projects" class="nav-link" data-section="projects">Projects</a>
+        <a href="#journey" class="nav-link" data-section="journey">Journey</a>
+        <a href="#achievements" class="nav-link" data-section="achievements">Achievements</a>
+        <a href="#publications" class="nav-link" data-section="publications">Research</a>
+        <a href="#contact" class="nav-link" data-section="contact">Contact</a>
+        <a href="assets/Sanskar_Sahu_Resume.pdf" id="navResumeBtn" class="btn btn-sm btn-outline" target="_blank" rel="noopener">
+          Resume
+        </a>
+        <!-- Edit Profile button — hidden from visitors, unlocked only with owner password -->
+        <button type="button" class="btn btn-sm btn-edit-nav owner-only hidden" id="openEditorBtn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          <span>Edit Profile</span>
+        </button>
+      </nav>
+
+      <div class="mobile-actions">
+        <button type="button" class="btn btn-sm btn-edit-nav mobile-edit-trigger owner-only hidden" id="openEditorBtnMobile" aria-label="Edit Profile">
+          Edit
+        </button>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="hero" id="hero">
+      <canvas id="neuralBg" aria-hidden="true"></canvas>
+      <div class="hero-orb hero-orb-1" aria-hidden="true"></div>
+      <div class="hero-orb hero-orb-2" aria-hidden="true"></div>
+
+      <div class="container hero-content">
+        <div class="hero-badge reveal visible">
+          <span class="pulse-dot"></span>
+          <span id="heroBadgeText">Open to AI/ML Internships &amp; Collaborations</span>
+        </div>
+
+        <h1 class="hero-title reveal visible">
+          Hi, I'm <span class="gradient-text" id="heroName">Sanskar Sahu</span>
+        </h1>
+
+        <p class="hero-role reveal visible">
+          <span id="heroRolePrefix">CS Undergrad</span> &bull; <span class="typed-role" id="typedRole">AI &amp; Machine Learning Student</span><span class="cursor-bar" aria-hidden="true">|</span>
+        </p>
+
+        <p class="hero-subtitle reveal visible" id="heroSubtitle">
+          Building intelligent systems at the intersection of Deep Learning, Computer Vision, and Generative AI.
+        </p>
+
+        <div class="hero-actions reveal visible">
+          <a href="#projects" class="btn btn-primary">
+            <span>Explore Projects</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+          <a href="#contact" class="btn btn-secondary">Let's Connect</a>
+          <!-- owner-only: hidden from visitors -->
+          <button type="button" class="btn btn-secondary owner-only hidden" id="heroEditBtn">
+            Customize My Info
+          </button>
+        </div>
+
+        <div class="hero-stats reveal visible" id="heroStats"></div>
+      </div>
+
+      <a href="#about" class="scroll-cue" aria-label="Scroll to About section">
+        <span>Scroll</span>
+        <div class="scroll-line"></div>
+      </a>
+    </section>
+
+    <!-- ==================== ABOUT SECTION ==================== -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">01 // WHO I AM</span>
+          <h2 class="section-title">Driven by Curiosity, <span class="gradient-text">Powered by Code</span></h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-visual reveal">
+            <div class="profile-frame" id="profileFrame">
+              <div class="profile-placeholder" id="profilePlaceholder">
+                <div class="avatar-ring" id="profileInitials">SS</div>
+                <p class="placeholder-hint">Upload your photo in <strong>Edit Profile</strong></p>
+              </div>
+              <img src="" alt="Profile Photo" class="profile-img hidden" id="profileImg" />
+              <div class="profile-float-tag tag-top" id="floatTagTop">PyTorch &amp; GenAI</div>
+              <div class="profile-float-tag tag-bottom" id="floatTagBottom">CS (AI &amp; ML)</div>
+            </div>
+          </div>
+
+          <div class="about-text reveal">
+            <p class="lead" id="aboutLead"></p>
+            <p id="aboutBio1"></p>
+            <p id="aboutBio2"></p>
+            <div class="info-grid" id="aboutDetails"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SKILLS SECTION ==================== -->
+    <section class="section section-alt" id="skills">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">02 // TECH ARSENAL</span>
+          <h2 class="section-title">Skills &amp; <span class="gradient-text">Technologies</span></h2>
+          <p class="section-desc">Tools, frameworks, and languages I use to research, build, and deploy intelligent applications.</p>
+        </div>
+        <div class="skills-grid" id="skillsGrid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== PROJECTS SECTION ==================== -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">03 // SELECTED WORK</span>
+          <h2 class="section-title">Featured <span class="gradient-text">Projects</span></h2>
+          <p class="section-desc">Explore my AI/ML builds, experiments, and engineering work.</p>
+        </div>
+
+        <div class="filter-bar reveal" id="projectFilterBar" role="tablist" aria-label="Filter projects by category">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="dl">Deep Learning</button>
+          <button class="filter-btn" data-filter="nlp">NLP &amp; GenAI</button>
+          <button class="filter-btn" data-filter="cv">Computer Vision</button>
+          <button class="filter-btn" data-filter="web">Web / Other</button>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== EDUCATION & EXPERIENCE SECTION ==================== -->
+    <section class="section section-alt" id="journey">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">04 // TIMELINE</span>
+          <h2 class="section-title">Education &amp; <span class="gradient-text">Experience</span></h2>
+        </div>
+        <div class="timeline" id="timelineGrid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== ACHIEVEMENTS & CERTIFICATIONS ==================== -->
+    <section class="section" id="achievements">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">05 // CREDENTIALS</span>
+          <h2 class="section-title">Certifications &amp; <span class="gradient-text">Achievements</span></h2>
+        </div>
+        <div class="achievements-grid" id="achievementsGrid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== PUBLICATIONS & BLOGS ==================== -->
+    <section class="section section-alt" id="publications">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">06 // WRITING &amp; RESEARCH</span>
+          <h2 class="section-title">Articles &amp; <span class="gradient-text">Publications</span></h2>
+        </div>
+        <div class="publications-grid" id="publicationsGrid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TESTIMONIALS ==================== -->
+    <section class="section" id="testimonials">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">07 // ENDORSEMENTS</span>
+          <h2 class="section-title">What People <span class="gradient-text">Say</span></h2>
+        </div>
+        <div class="testimonials-grid" id="testimonialsGrid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== CONTACT SECTION ==================== -->
+    <section class="section section-alt" id="contact">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">08 // GET IN TOUCH</span>
+          <h2 class="section-title">Let's Build Something <span class="gradient-text">Intelligent</span></h2>
+          <p class="section-desc">Have an internship opportunity, AI project idea, or just want to say hello? My inbox is always open.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-info reveal">
+            <div class="contact-box">
+              <h3>Direct Contact</h3>
+              <p class="email-display" id="emailText">sanskar.sahu@example.com</p>
+              <p class="phone-display hidden" id="phoneText"></p>
+              <div class="contact-box-actions">
+                <button type="button" class="btn btn-sm btn-secondary" id="copyEmailBtn">
+                  Copy Email
+                </button>
+              </div>
+            </div>
+            <div class="social-grid" id="socialGrid"></div>
+          </div>
+
+          <form class="contact-form reveal" id="contactForm">
+            <div class="form-group">
+              <label for="name">Your Name</label>
+              <input type="text" id="name" name="name" placeholder="Jane Doe" required />
+            </div>
+            <div class="form-group">
+              <label for="email">Your Email</label>
+              <input type="email" id="email" name="email" placeholder="jane@example.com" required />
+            </div>
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="4" placeholder="Tell me about your project or opportunity..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">Send Message</button>
+            <p class="form-note">Opens your email client with a pre-filled message.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p id="footerText">&copy; <span id="year"></span> <strong>sarkarhub</strong> &bull; Sanskar Sahu.</p>
+      <a href="#hero" class="back-top">Back to top &uarr;</a>
+    </div>
+  </footer>
+
+  <!-- ==================== IN-APP PORTFOLIO EDITOR MODAL ==================== -->
+  <div class="editor-backdrop hidden" id="editorBackdrop" role="dialog" aria-modal="true" aria-labelledby="editorTitle">
+    <div class="editor-modal">
+      <div class="editor-header">
+        <div>
+          <h2 id="editorTitle">Edit Your Portfolio</h2>
+          <p class="editor-subtitle">Changes save automatically in your browser. Export <code>profile-data.js</code> when ready for GitHub!</p>
+        </div>
+        <button type="button" class="editor-close" id="closeEditorBtn" aria-label="Close editor">&times;</button>
+      </div>
+
+      <div class="editor-tabs" id="editorTabs" role="tablist">
+        <button type="button" class="editor-tab active" data-tab="tab-hero">Hero &amp; Brand</button>
+        <button type="button" class="editor-tab" data-tab="tab-about">About &amp; Photo</button>
+        <button type="button" class="editor-tab" data-tab="tab-skills">Skills</button>
+        <button type="button" class="editor-tab" data-tab="tab-projects">Projects</button>
+        <button type="button" class="editor-tab" data-tab="tab-journey">Education &amp; Exp</button>
+        <button type="button" class="editor-tab" data-tab="tab-extras">Certs, Research &amp; Reviews</button>
+        <button type="button" class="editor-tab" data-tab="tab-contact">Contact &amp; Socials</button>
+        <button type="button" class="editor-tab" data-tab="tab-publish">Publish &amp; Backup</button>
+      </div>
+
+      <div class="editor-body">
+        <!-- TAB 1: HERO & BRAND -->
+        <div class="editor-panel active" id="tab-hero">
+          <div class="ed-grid-2">
+            <div class="ed-field">
+              <label for="edBrandPrefix">Brand Prefix</label>
+              <input type="text" id="edBrandPrefix" placeholder="sarkar" />
+            </div>
+            <div class="ed-field">
+              <label for="edBrandAccent">Brand Accent</label>
+              <input type="text" id="edBrandAccent" placeholder="hub" />
+            </div>
+          </div>
+          <div class="ed-grid-2">
+            <div class="ed-field">
+              <label for="edFullName">Full Name</label>
+              <input type="text" id="edFullName" />
+            </div>
+            <div class="ed-field">
+              <label for="edHeadlinePrefix">Role Prefix (e.g. CS Undergrad)</label>
+              <input type="text" id="edHeadlinePrefix" />
+            </div>
+          </div>
+          <div class="ed-field">
+            <label for="edStatusBadge">Status Badge</label>
+            <input type="text" id="edStatusBadge" />
+          </div>
+          <div class="ed-field">
+            <label for="edRoles">Rotating Roles (comma-separated)</label>
+            <input type="text" id="edRoles" placeholder="AI &amp; ML Student, Deep Learning Explorer, ..." />
+          </div>
+          <div class="ed-field">
+            <label for="edSubtitle">Hero Intro / Tagline</label>
+            <textarea id="edSubtitle" rows="3"></textarea>
+          </div>
+          <div class="ed-field">
+            <label for="edResumeUrl">Resume PDF Link or Path</label>
+            <input type="text" id="edResumeUrl" placeholder="assets/Sanskar_Sahu_Resume.pdf or Google Drive URL" />
+          </div>
+          <div class="ed-section-title">Highlight Stats</div>
+          <div id="edStatsList" class="ed-repeater"></div>
+          <button type="button" class="btn btn-sm btn-secondary" id="addStatBtn">+ Add Stat</button>
+        </div>
+
+        <!-- TAB 2: ABOUT & PHOTO -->
+        <div class="editor-panel" id="tab-about">
+          <div class="ed-photo-box">
+            <div class="ed-photo-preview" id="edPhotoPreview">SS</div>
+            <div class="ed-photo-controls">
+              <label class="btn btn-sm btn-primary" for="edPhotoUpload">Upload Photo (PC / Phone)</label>
+              <input type="file" id="edPhotoUpload" accept="image/*" class="hidden" />
+              <button type="button" class="btn btn-sm btn-secondary" id="removePhotoBtn">Remove Photo</button>
+              <p class="ed-hint">Or paste an image URL below (e.g. <code>assets/profile.jpg</code>):</p>
+              <input type="text" id="edPhotoUrl" placeholder="assets/profile.jpg or https://..." />
+            </div>
+          </div>
+          <div class="ed-grid-3">
+            <div class="ed-field">
+              <label for="edInitials">Avatar Initials</label>
+              <input type="text" id="edInitials" maxlength="4" />
+            </div>
+            <div class="ed-field">
+              <label for="edFloatTop">Top Floating Tag</label>
+              <input type="text" id="edFloatTop" />
+            </div>
+            <div class="ed-field">
+              <label for="edFloatBottom">Bottom Floating Tag</label>
+              <input type="text" id="edFloatBottom" />
+            </div>
+          </div>
+          <div class="ed-field">
+            <label for="edAboutLead">About Headline</label>
+            <textarea id="edAboutLead" rows="2"></textarea>
+          </div>
+          <div class="ed-field">
+            <label for="edAboutBio1">Bio Paragraph 1</label>
+            <textarea id="edAboutBio1" rows="3"></textarea>
+          </div>
+          <div class="ed-field">
+            <label for="edAboutBio2">Bio Paragraph 2</label>
+            <textarea id="edAboutBio2" rows="3"></textarea>
+          </div>
+          <div class="ed-section-title">Quick Profile Details (Degree, University, Location, etc.)</div>
+          <div id="edDetailsList" class="ed-repeater"></div>
+          <button type="button" class="btn btn-sm btn-secondary" id="addDetailBtn">+ Add Detail Field</button>
+        </div>
+
+        <!-- TAB 3: SKILLS -->
+        <div class="editor-panel" id="tab-skills">
+          <p class="ed-hint">Add or edit skill categories. Put skills separated by commas.</p>
+          <div id="edSkillsList" class="ed-repeater"></div>
+          <button type="button" class="btn btn-sm btn-secondary" id="addSkillBtn">+ Add Skill Category</button>
+        </div>
+
+        <!-- TAB 4: PROJECTS -->
+        <div class="editor-panel" id="tab-projects">
+          <div id="edProjectsList" class="ed-repeater"></div>
+          <button type="button" class="btn btn-sm btn-secondary" id="addProjectBtn">+ Add Project</button>
+        </div>
+
+        <!-- TAB 5: EDUCATION & EXPERIENCE -->
+        <div class="editor-panel" id="tab-journey">
+          <div id="edJourneyList" class="ed-repeater"></div>
+          <button type="button" class="btn btn-sm btn-secondary" id="addJourneyBtn">+ Add Education / Experience</button>
+        </div>
+
+        <!-- TAB 6: CERTS, PUBLICATIONS & TESTIMONIALS -->
+        <div class="editor-panel" id="tab-extras">
+          <div class="ed-section-title">Certifications, Hackathons &amp; Coding Profiles</div>
+          <div id="edAchievementsList" class="ed-repeater"></div>
+          <button type="button" class="btn btn-sm btn-secondary" id="addAchievementBtn">+ Add Achievement / Cert</button>
+
+          <div class="ed-section-title">Articles &amp; Research Publications</div>
+          <div id="edPublicationsList" class="ed-repeater"></div>
+          <button type="button" class="btn btn-sm btn-secondary" id="addPublicationBtn">+ Add Article / Research</button>
+
+          <div class="ed-section-title">Testimonials / Endorsements</div>
+          <div id="edTestimonialsList" class="ed-repeater"></div>
+          <button type="button" class="btn btn-sm btn-secondary" id="addTestimonialBtn">+ Add Testimonial</button>
+        </div>
+
+        <!-- TAB 7: CONTACT & SOCIALS -->
+        <div class="editor-panel" id="tab-contact">
+          <div class="ed-grid-2">
+            <div class="ed-field">
+              <label for="edEmail">Email Address</label>
+              <input type="email" id="edEmail" />
+            </div>
+            <div class="ed-field">
+              <label for="edPhone">Phone / WhatsApp (Optional)</label>
+              <input type="text" id="edPhone" placeholder="Leave blank to hide" />
+            </div>
+          </div>
+          <div class="ed-section-title">Social &amp; Coding Profile Links</div>
+          <div id="edSocialsList" class="ed-repeater"></div>
+          <button type="button" class="btn btn-sm btn-secondary" id="addSocialBtn">+ Add Social Link</button>
+        </div>
+
+        <!-- TAB 8: PUBLISH, SECTIONS & BACKUP -->
+        <div class="editor-panel" id="tab-publish">
+          <div class="ed-section-title">Show / Hide Sections</div>
+          <div class="ed-toggles" id="edSectionToggles"></div>
+
+          <div class="ed-section-title">Save &amp; Publish to GitHub</div>
+          <p class="ed-hint">
+            Your edits are saved locally in this browser right now. To make your updated details visible to everyone on GitHub Pages (or transfer to another device), download <code>profile-data.js</code> and replace the file in your repository!
+          </p>
+          <div class="ed-publish-actions">
+            <button type="button" class="btn btn-primary" id="downloadDataJsBtn">Download profile-data.js (For GitHub)</button>
+            <button type="button" class="btn btn-secondary" id="exportJsonBtn">Export Backup (.json)</button>
+            <label class="btn btn-secondary" for="importJsonInput">Import Backup (.json)</label>
+            <input type="file" id="importJsonInput" accept=".json,application/json" class="hidden" />
+            <button type="button" class="btn btn-danger" id="resetDefaultBtn">Reset to Defaults</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="editor-footer">
+        <span class="ed-save-status" id="edSaveStatus">Changes save locally and sync to cloud when signed in</span>
+        <button type="button" class="btn btn-primary" id="doneEditorBtn">Done Editing</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MINI PORTFOLIO CHATBOT ==================== -->
+  <div class="chatbot-wrapper" id="chatbotWrapper">
+    <div class="chat-widget hidden" id="chatWidget" role="dialog" aria-label="Portfolio Assistant Chat">
+      <div class="chat-header">
+        <div class="chat-identity">
+          <div class="chat-avatar" aria-hidden="true">AI</div>
+          <div>
+            <div class="chat-title" id="chatTitle">sarkarhub AI</div>
+            <div class="chat-status"><span class="chat-online-dot"></span>Ask about Sanskar's profile</div>
+          </div>
+        </div>
+        <div class="chat-header-actions">
+          <button type="button" class="chat-icon-btn" id="chatResetBtn" title="Clear chat" aria-label="Clear chat">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          </button>
+          <button type="button" class="chat-icon-btn" id="chatCloseBtn" title="Close chat" aria-label="Close chat">&times;</button>
+        </div>
+      </div>
+
+      <div class="chat-messages" id="chatMessages" aria-live="polite"></div>
+
+      <div class="chat-chips" id="chatChips">
+        <button type="button" class="chat-chip" data-query="Tell me about Sanskar">About</button>
+        <button type="button" class="chat-chip" data-query="What are your skills?">Skills</button>
+        <button type="button" class="chat-chip" data-query="Show your projects">Projects</button>
+        <button type="button" class="chat-chip" data-query="Education and experience">Education</button>
+        <button type="button" class="chat-chip" data-query="How to contact you?">Contact</button>
+      </div>
+
+      <form class="chat-input-bar" id="chatForm">
+        <input type="text" id="chatInput" placeholder="Ask about skills, projects, resume..." autocomplete="off" />
+        <button type="submit" class="chat-send-btn" aria-label="Send message">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+        </button>
+      </form>
+    </div>
+
+    <button type="button" class="chat-launcher" id="chatLauncher" aria-label="Open AI Portfolio Assistant" aria-expanded="false">
+      <span class="chat-launcher-glow" aria-hidden="true"></span>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>
+      <span class="chat-launcher-label">Ask AI</span>
+    </button>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="profile-data.js"></script>
+  <script src="script.js"></script>
+
+  <!-- ==================== OWNER PASSWORD MODAL ==================== -->
+  <div class="pw-backdrop hidden" id="pwBackdrop" role="dialog" aria-modal="true" aria-labelledby="pwTitle">
+    <div class="pw-modal">
+      <div class="pw-logo" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      </div>
+      <h2 id="pwTitle" class="pw-title">Owner Access</h2>
+      <p class="pw-subtitle">Sign in with your portfolio owner account to edit and sync your profile.</p>
+      <form id="pwForm" autocomplete="on">
+        <div class="pw-input-wrap">
+          <input type="email" id="pwEmail" placeholder="Owner email" autocomplete="username" required />
+        </div>
+        <div class="pw-input-wrap">
+          <input type="password" id="pwInput" placeholder="Account password" autocomplete="current-password" required />
+          <button type="button" class="pw-eye" id="pwEyeBtn" aria-label="Toggle password visibility">
+            <svg id="pwEyeIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+        <div class="pw-error hidden" id="pwError">Sign-in failed. Check your email and password.</div>
+        <button type="submit" class="btn btn-primary pw-submit">Sign In</button>
+      </form>
+      <p class="pw-hint">Only the authenticated owner can save portfolio changes. <br/>Press <kbd>Esc</kbd> to cancel.</p>
+    </div>
+  </div>
+</body>
+</html>
